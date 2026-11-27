@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Assistant</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Voice Assistant</h1>
+  <p>Neeche widget par click karke baat karein.</p>
+  <div id="slot"></div>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async></script>
+  <script>
+    (async () => {
+      const cfg = await (await fetch("/api/config")).json();
+      const el = document.createElement("elevenlabs-convai");
+      if (cfg.signed_url) el.setAttribute("signed-url", cfg.signed_url);
+      else el.setAttribute("agent-id", cfg.agent_id);
+      document.getElementById("slot").appendChild(el);
+    })();
+  </script>
+</body>
+</html>
